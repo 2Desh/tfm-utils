@@ -21,11 +21,17 @@ Converts WASD or arrow-key presses into arrow symbols.
 * Runs from the system tray
 * No installation required when using the executable
 
-
-### [Download](https://github.com/2Desh/TFM-Utils/releases/latest)
+[![Download](https://img.shields.io/badge/Download-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/2Desh/TFM-Utils/releases/latest)
 
 ---
 
+## Templates
+
+Adds the ability to create and use response templates for atelier801 forum.
+
+[![Templates](https://img.shields.io/badge/-Install-brightgreen?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/2Desh/tfm-utils/main/Templates/Templates.user.js)
+
+---
 ## Running from Source
 To run this, you'll need Windows and Python 3.X.
 
