@@ -2,6 +2,7 @@
 // @name         Templates
 // @namespace    Deshofor
 // @version      1.0.0
+// @author       Deshofor
 // @description  Response templates for atelier801.com
 // @homepageURL  https://github.com/2Desh/tfm-utils/tree/main/Templates
 // @updateURL    https://raw.githubusercontent.com/2Desh/tfm-utils/main/Templates/Templates.user.js
@@ -9,9 +10,9 @@
 // @match        *://atelier801.com/*
 // @match        *://www.atelier801.com/*
 // @run-at       document-idle
-// @grant        GM_getValue
-// @grant        GM_setValue
-// @grant        GM_addStyle
+// @grant         GM_getValue
+// @grant         GM_setValue
+// @grant         GM_addStyle
 // ==/UserScript==
 
 (() => {
