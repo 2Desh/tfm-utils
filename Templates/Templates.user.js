@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Templates
 // @namespace    Deshofor
-// @version      1.0.1
+// @version      1.0.2
 // @author       Deshofor
 // @description  Response templates for atelier801 forums
 // @homepageURL  https://github.com/2Desh/tfm-utils/tree/main/Templates
@@ -440,26 +440,35 @@
   function getAccountAndTarget() {
     const profileLinks = Array.from(document.querySelectorAll('a[href*="profile?pr="]'));
     const ownLink = profileLinks.find(link =>
-      /my profile|mon profil|мой профиль/i.test(link.textContent || '')
+        /my profile|mon profil|мой профиль/i.test(link.textContent || '')
     ) || document.querySelector('ul.menu-contextuel a[href*="profile?pr="], ul.liste-menu-contextuel a[href*="profile?pr="]');
 
     const ownNickname = getProfileName(ownLink);
     const ownMatch = ownNickname.match(/^(.*?)(#[0-9]{4})?$/);
     const own = ownMatch
-      ? { nickname: ownNickname, nick: ownMatch[1], tag: ownMatch[2] || '' }
-      : { nickname: '', nick: '', tag: '' };
+        ? { nickname: ownNickname, nick: ownMatch[1], tag: ownMatch[2] || '' }
+        : { nickname: '', nick: '', tag: '' };
 
     const candidates = [];
-    const addCandidate = value => {
-      const clean = (value || '').trim();
-      if (!clean || clean === ownNickname || candidates.includes(clean)) return;
-      if (!/#[0-9]{4}$/.test(clean)) return;
+
+    const addCandidate = (value, includeOwn = false) => {
+      const clean = (value || '').trim().replace(/\s*#\s*([0-9]{4})$/, '#$1');
+
+      if (!clean || (!includeOwn && clean === ownNickname) || candidates.includes(clean)) return;
+      if (!/^[\p{L}\p{N}_. -]+#[0-9]{4}$/u.test(clean)) return;
+
       candidates.push(clean);
     };
 
+    const recipientField = document.getElementById('destinataire');
+    if (recipientField) addCandidate(recipientField.value, true);
+
+    const foundRecipient = document.querySelector('#destinataire_trouve a[href*="profile?pr="]');
+    if (foundRecipient) addCandidate(getProfileName(foundRecipient), true);
+
     document
-      .querySelectorAll('.cadre-sujet-titre a[href*="profile?pr="], .conversation a[href*="profile?pr="]')
-      .forEach(link => addCandidate(getProfileName(link)));
+        .querySelectorAll('.cadre-sujet-titre a[href*="profile?pr="], .conversation a[href*="profile?pr="]')
+        .forEach(link => addCandidate(getProfileName(link)));
 
     profileLinks.forEach(link => {
       if (link.closest('ul.menu-contextuel, ul.liste-menu-contextuel')) return;
@@ -469,6 +478,7 @@
     for (const id of ['cibles', 'destinataires']) {
       const field = document.getElementById(id);
       if (!field || !field.value) continue;
+
       const matches = field.value.match(/[\p{L}\p{N}_. -]+#[0-9]{4}/gu) || [];
       matches.forEach(addCandidate);
     }
@@ -476,8 +486,8 @@
     const targetNickname = candidates[0] || '';
     const targetMatch = targetNickname.match(/^(.*?)(#[0-9]{4})$/);
     const target = targetMatch
-      ? { nickname: targetNickname, nick: targetMatch[1], tag: targetMatch[2] }
-      : { nickname: '', nick: '', tag: '' };
+        ? { nickname: targetNickname, nick: targetMatch[1], tag: targetMatch[2] }
+        : { nickname: '', nick: '', tag: '' };
 
     return { own, target };
   }
