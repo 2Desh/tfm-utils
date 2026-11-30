@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Templates
 // @namespace    Deshofor
-// @version      1.0.0
+// @version      1.0.1
 // @author       Deshofor
-// @description  Response templates for atelier801.com
+// @description  Response templates for atelier801 forums
 // @homepageURL  https://github.com/2Desh/tfm-utils/tree/main/Templates
 // @updateURL    https://raw.githubusercontent.com/2Desh/tfm-utils/main/Templates/Templates.user.js
 // @downloadURL  https://raw.githubusercontent.com/2Desh/tfm-utils/main/Templates/Templates.user.js
@@ -487,9 +487,15 @@
     const fallbackTarget = { nickname: 'Nickname#1234', nick: 'Nickname', tag: '1234' };
     const resolvedTarget = target.nickname ? target : fallbackTarget;
     const now = new Date();
+
+  function capitalizeNickname(value) {
+      if (!value) return value;
+      return value.charAt(0).toUpperCase() + value.slice(1);
+    }
+
     const values = {
-      '%nickname%': resolvedTarget.nickname,
-      '%nick%': resolvedTarget.nick,
+      '%nickname%': capitalizeNickname(resolvedTarget.nickname),
+      '%nick%': capitalizeNickname(resolvedTarget.nick),
       '%tag%': resolvedTarget.tag.replace(/^#/, ''),
       '%date%': new Intl.DateTimeFormat(undefined).format(now),
       '%time%': new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(now),
